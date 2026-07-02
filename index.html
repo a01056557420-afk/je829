@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0EA5E9">
+<title>아동간호학Ⅳ · 5주차 퀘스트</title>
+<style>
+  :root{
+    --main:#0EA5E9;
+    --main-dark:#075985;
+    --main-light:#38BDF8;
+    --bg-soft:#E0F2FE;
+    --gold:#F5A623;
+    --ink:#1B2A1E;
+    --muted:#5B6B5E;
+    --card:#FFFFFF;
+    --danger:#D64545;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    background:linear-gradient(160deg,var(--bg-soft) 0%, #ffffff 55%);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:0;
+  }
+  #app{
+    width:100%;
+    max-width:480px;
+    min-height:100vh;
+    background:var(--card);
+    box-shadow:0 0 40px rgba(0,0,0,0.08);
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow-x:hidden;
+  }
+  .screen{
+    display:none;
+    flex-direction:column;
+    flex:1;
+    padding:24px 22px 32px;
+    animation:fadeIn .35s ease;
+  }
+  .screen.active{display:flex;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  header.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 22px;
+    background:var(--main);
+    color:#fff;
+  }
+  .eyebrow{font-size:13px; font-weight:600; letter-spacing:.3px; opacity:.92;}
+  .badge-row{display:flex; gap:6px;}
+  .badge-slot{
+    width:26px;height:26px;border-radius:50%;
+    background:rgba(255,255,255,0.18);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    border:1.5px solid rgba(255,255,255,0.4);
+  }
+  .badge-slot.earned{background:var(--gold); border-color:var(--gold);}
+
+  /* Start screen */
+  .hero{
+    text-align:center;
+    padding:18px 0 8px;
+  }
+  .hero .icon{font-size:52px;}
+  .hero h1{font-size:22px; margin:10px 0 4px; color:var(--main-dark);}
+  .hero p.sub{font-size:14px; color:var(--muted); margin:0;}
+
+  .info-card{
+    background:var(--bg-soft);
+    border-radius:16px;
+    padding:16px 18px;
+    margin:18px 0;
+    font-size:13.5px;
+    color:var(--ink);
+    line-height:1.6;
+  }
+  .info-card b{color:var(--main-dark);}
+
+  label.field-label{
+    font-size:13px; font-weight:600; color:var(--main-dark); margin:14px 0 6px; display:block;
+  }
+  input.text-input{
+    width:100%;
+    padding:13px 14px;
+    border-radius:12px;
+    border:1.5px solid #DCE6DC;
+    font-size:16px;
+    outline:none;
+    background:#fff;
+  }
+  input.text-input:focus{border-color:var(--main);}
+
+  .btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    padding:15px 18px;
+    border-radius:14px;
+    border:none;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:10px;
+    transition:transform .12s ease, opacity .12s ease;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--main); color:#fff;}
+  .btn-primary:disabled{background:#B8D9E8; cursor:not-allowed;}
+  .btn-ghost{background:#fff; color:var(--main); border:1.5px solid var(--main);}
+
+  /* Level concept */
+  .level-tag{
+    display:inline-block;
+    background:var(--main);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    padding:4px 12px;
+    border-radius:100px;
+    margin-bottom:12px;
+    align-self:flex-start;
+  }
+  h2.level-title{font-size:19px; margin:0 0 14px; color:var(--main-dark); line-height:1.4;}
+  .concept-list{
+    background:var(--bg-soft);
+    border-radius:16px;
+    padding:18px 18px 16px;
+    margin-bottom:8px;
+  }
+  .concept-item{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin-bottom:12px;
+    font-size:14px;
+    line-height:1.55;
+  }
+  .concept-item:last-child{margin-bottom:0;}
+  .concept-dot{
+    flex:none;
+    width:22px;height:22px;border-radius:7px;
+    background:var(--main);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+  .concept-item b{color:var(--main-dark);}
+
+  .progress-wrap{margin:16px 0 6px;}
+  .progress-bar{
+    height:7px;
+    background:#E3EFF6;
+    border-radius:100px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--main);
+    border-radius:100px;
+    transition:width .3s ease;
+  }
+  .progress-label{font-size:12px; color:var(--muted); margin-top:6px; text-align:right;}
+
+  /* Question card */
+  .q-card{
+    background:var(--bg-soft);
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:16px;
+  }
+  .q-tag{font-size:11.5px; font-weight:700; color:var(--main); margin-bottom:6px;}
+  .q-text{font-size:15px; line-height:1.6; color:var(--ink); font-weight:600;}
+  .q-scenario{font-size:13.5px; line-height:1.65; color:var(--muted); margin-top:8px; padding-top:10px; border-top:1px dashed #CADCCA;}
+
+  .options{display:flex; flex-direction:column; gap:10px;}
+  .opt{
+    text-align:left;
+    padding:14px 16px;
+    border-radius:12px;
+    border:1.5px solid #DCE6DC;
+    background:#fff;
+    font-size:14.5px;
+    color:var(--ink);
+    cursor:pointer;
+    line-height:1.5;
+  }
+  .opt:active{transform:scale(.99);}
+  .opt.correct{background:#E6F4EA; border-color:var(--main); color:var(--main-dark); font-weight:700;}
+  .opt.wrong{background:#FBEAEA; border-color:var(--danger); color:var(--danger); opacity:.75;}
+  .opt.disabled{pointer-events:none;}
+
+  .feedback{
+    margin-top:14px;
+    padding:14px 16px;
+    border-radius:12px;
+    font-size:13.5px;
+    line-height:1.6;
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:#E6F4EA; color:var(--main-dark);}
+  .feedback.no{background:#FBEAEA; color:var(--danger);}
+
+  /* Badge earn overlay */
+  .badge-pop{
+    text-align:center;
+    padding:30px 10px 10px;
+  }
+  .badge-pop .medal{
+    font-size:76px;
+    display:block;
+    margin-bottom:10px;
+    animation:pop .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop{0%{transform:scale(0);} 70%{transform:scale(1.15);} 100%{transform:scale(1);}}
+  .badge-pop h2{color:var(--main-dark); font-size:20px; margin:6px 0 4px;}
+  .badge-pop p{color:var(--muted); font-size:14px; margin:0 0 8px;}
+
+  /* Final results */
+  .final-badges{display:flex; justify-content:center; gap:14px; margin:18px 0;}
+  .final-badge{
+    width:64px;height:64px;border-radius:50%;
+    background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;
+    box-shadow:0 4px 10px rgba(245,166,35,.35);
+  }
+  .final-badge.locked{background:#E3EFF6; box-shadow:none; filter:grayscale(1); opacity:.6;}
+  .stat-row{
+    display:flex; justify-content:space-between;
+    background:var(--bg-soft);
+    border-radius:14px;
+    padding:14px 18px;
+    margin-bottom:10px;
+    font-size:14px;
+  }
+  .stat-row b{color:var(--main-dark);}
+  #submitStatus{font-size:12.5px; color:var(--muted); text-align:center; margin-top:10px; min-height:16px;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="eyebrow">아동간호학Ⅳ · 5주차</div>
+    <div class="badge-row" id="headerBadges">
+      <div class="badge-slot" data-b="1">🏅</div>
+      <div class="badge-slot" data-b="2">🏅</div>
+      <div class="badge-slot" data-b="3">🏅</div>
+    </div>
+  </header>
+
+  <!-- 0. START -->
+  <section class="screen active" id="screen-start">
+    <div class="hero">
+      <span class="icon">🧬</span>
+      <h1>내분비기능장애 아동 간호</h1>
+      <p class="sub">21장 · 성장호르몬결핍증·성조숙·요붕증·SIADH</p>
+    </div>
+    <div class="info-card">
+      <b>퀘스트 구성</b><br>
+      레벨 3단계로 진행되며, 각 레벨을 실수 없이 완료하면 배지를 획득합니다.<br><br>
+      <b>Lv.1</b> 성장호르몬결핍증<br>
+      <b>Lv.2</b> 성조숙<br>
+      <b>Lv.3</b> 요붕증과 SIADH 감별
+    </div>
+    <label class="field-label">이름</label>
+    <input type="text" class="text-input" id="studentName" placeholder="이름을 입력하세요">
+    <label class="field-label">학번</label>
+    <input type="text" class="text-input" id="studentId" placeholder="학번을 입력하세요" inputmode="numeric">
+    <button type="button" class="btn btn-primary" id="startBtn" style="margin-top:22px;">퀘스트 시작하기</button>
+  </section>
+
+  <!-- LEVEL CONCEPT TEMPLATE (JS renders into #screen-concept) -->
+  <section class="screen" id="screen-concept">
+    <div class="level-tag" id="conceptTag">LEVEL 1</div>
+    <h2 class="level-title" id="conceptTitle"></h2>
+    <div class="concept-list" id="conceptList"></div>
+    <button type="button" class="btn btn-primary" id="conceptStartBtn" style="margin-top:20px;">문제 풀러 가기</button>
+  </section>
+
+  <!-- QUESTION SCREEN -->
+  <section class="screen" id="screen-question">
+    <div class="level-tag" id="qLevelTag">LEVEL 1</div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">1 / 1</div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag" id="qTag">사례형 문제</div>
+      <div class="q-scenario" id="qScenario"></div>
+      <div class="q-text" id="qText" style="margin-top:12px;"></div>
+    </div>
+    <div class="options" id="qOptions"></div>
+    <div class="feedback" id="qFeedback"></div>
+    <button type="button" class="btn btn-primary" id="nextBtn" style="display:none;">다음</button>
+  </section>
+
+  <!-- BADGE EARNED -->
+  <section class="screen" id="screen-badge">
+    <div class="badge-pop">
+      <span class="medal">🏅</span>
+      <h2 id="badgeTitle">배지 획득!</h2>
+      <p id="badgeDesc">레벨을 완료했습니다.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="badgeNextBtn">다음 레벨로</button>
+  </section>
+
+  <!-- FINAL -->
+  <section class="screen" id="screen-final">
+    <div class="hero">
+      <span class="icon">🎉</span>
+      <h1>퀘스트 완료!</h1>
+      <p class="sub">수고하셨습니다</p>
+    </div>
+    <div class="final-badges" id="finalBadges">
+      <div class="final-badge locked" data-fb="1">🏅</div>
+      <div class="final-badge locked" data-fb="2">🏅</div>
+      <div class="final-badge locked" data-fb="3">🏅</div>
+    </div>
+    <div class="stat-row"><span>이름</span><b id="fName">-</b></div>
+    <div class="stat-row"><span>학번</span><b id="fId">-</b></div>
+    <div class="stat-row"><span>도달 레벨</span><b id="fLevel">-</b></div>
+    <div class="stat-row"><span>획득 배지</span><b id="fBadgeCount">-</b></div>
+    <button type="button" class="btn btn-primary" id="submitBtn">결과 제출하기</button>
+    <div id="submitStatus"></div>
+  </section>
+
+</div>
+
+<!-- hidden iframe + form for Google Forms submission -->
+<iframe name="hidden_iframe" id="hidden_iframe" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; top:0; left:0;"></iframe>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =============== CONTENT DATA =============== */
+  var LEVELS = [
+    {
+      title: "성장호르몬결핍증(growth hormone deficiency)",
+      concepts: [
+        "선천적 성장호르몬결핍증은 <b>유전자 결함이나 뇌하수체 형성저하증</b>으로 발생하며, 후천적으로는 시상하부 이상·뇌종양·감염이 원인입니다. 성장호르몬은 <b>수면 후 1시간 이내(수면 3~4단계)</b>에 가장 많이 분비되어 <b>취침 시 투여</b>하는 것이 효과적입니다.",
+        "이 아동은 대부분 <b>출생 시 신장·체중이 정상</b>이었다가 <b>생후 1세 이후 성장지연</b>이 나타나 표준 성장곡선에서 <b>3 백분위수 이하</b>로 떨어집니다. 넓고 돌출된 이마, 작은턱증, 고음의 목소리, 저혈당증, 작은 음경·고환(남아) 등이 관찰됩니다.",
+        "진단은 <b>2개 이상의 호르몬 자극검사(글루카곤, 클로니딘, 인슐린, 아르지닌)</b>에서 최대 성장호르몬 수치가 <b>7~10mg/L 이하</b>이면 확진하며, 손목 X선으로 골 연령을 측정하면 <b>골단 융합이 지연</b>되어 있습니다.",
+        "치료는 <b>매일 취침 전 성장호르몬을 피하주사</b>로 투여합니다. 치료 중단 기준은 성장률이 연 <b>2.5cm 이하</b>이고 골 연령이 여아 14세·남아 16세 이상인 경우이며, 골단이 닫혀 성인 키가 확정되면 투여를 중지합니다."
+      ],
+      questions: [
+        {
+          scenario: "만 3세 남아가 출생 시 신장과 체중은 정상이었으나, 최근 건강검진에서 표준 성장곡선 3 백분위수 이하로 성장이 처져 있는 것이 확인되었다. 신체검진상 넓고 돌출된 이마와 작은 음경이 관찰되었고, 2개 이상의 호르몬 자극검사에서 최대 성장호르몬 수치가 6mg/L로 확인되었다.",
+          text: "이 아동에게 의심되는 질환과 적절한 치료로 가장 옳은 것은?",
+          options: ["성장호르몬결핍증이 의심되며, 매일 취침 전 성장호르몬을 피하주사로 투여한다","성조숙증이 의심되며, GnRH agonist를 4주마다 근육주사로 투여한다","요붕증이 의심되며, DDAVP를 비강 내로 투여한다","성장호르몬 과다분비가 의심되며, 성장호르몬 억제제를 투여한다"],
+          correct: 0,
+          explain: "출생 시 정상이었다가 생후 성장이 처지고, 호르몬 자극검사에서 최대 성장호르몬 수치가 7~10mg/L 이하로 확인되는 것은 성장호르몬결핍증의 전형적 진단 기준입니다. 치료는 매일 취침 전 성장호르몬을 피하주사로 투여하는 것입니다."
+        }
+      ]
+    },
+    {
+      title: "성조숙(precocious puberty)",
+      concepts: [
+        "성조숙은 <b>여아 8세 이전 유방의 성숙, 남아 9세 이전 음모의 발달</b>과 같은 2차 성징이 정상보다 먼저 나타나는 경우로, <b>여아에게서 더 흔히</b> 발생합니다.",
+        "<b>진성(완전) 성조숙</b>은 뇌하수체에서 생식샘자극호르몬이 과잉분비되어 생식샘호르몬(에스트로젠·테스토스테론) 분비를 자극, <b>키가 급성장하고 골단이 조기폐쇄</b>됩니다. <b>가성(불완전) 성조숙</b>은 생식샘자극호르몬은 정상이나 난소·고환의 종양 등으로 성호르몬이 과다분비되는 경우입니다.",
+        "진단은 <b>혈액검사에서 생식샘자극호르몬과 성호르몬 농도 증가</b>를 확인하고, <b>X선 검사로 손의 뼈 성숙 상태</b>를 확인합니다.",
+        "치료는 <b>GnRH agonist인 Leuprolide acetate(lupron depot)를 4주마다 0.2~0.3mg/kg 근육주사</b>합니다. <b>여아 만 9세 이전, 남아 만 10세 이전</b>에 치료를 시작해야 건강보험이 적용됩니다."
+      ],
+      questions: [
+        {
+          scenario: "7세 여아의 부모가 최근 아이의 유방이 발달하고 음모가 나타난다며 내원하였다. 신체검진 결과 골 연령이 실제 나이보다 앞서 있었고, 혈액검사에서 생식샘자극호르몬과 에스트로젠 농도의 상승이 확인되었다.",
+          text: "이 아동에게 적용할 치료로 가장 옳은 것은?",
+          options: ["GnRH agonist인 Leuprolide acetate를 4주마다 근육주사한다","성장호르몬을 매일 취침 전 피하주사한다","수분을 하루 1L로 제한한다","DDAVP를 비강 내로 투여한다"],
+          correct: 0,
+          explain: "8세 이전 유방 발달, 골 연령 앞섬, 생식샘자극호르몬·성호르몬 농도 상승은 성조숙의 전형적 소견입니다. 치료는 GnRH agonist인 Leuprolide acetate를 4주마다 근육주사하는 것이며, 여아는 만 9세 이전에 시작해야 건강보험이 적용됩니다."
+        }
+      ]
+    },
+    {
+      title: "요붕증과 SIADH 감별",
+      concepts: [
+        "<b>요붕증(DI)</b>은 항이뇨호르몬(vasopressin)의 <b>결핍</b>으로 소변 농축이 불가능한 상태로, <b>다뇨·다음(과도한 갈증)</b>이 전형적 증상이며 야뇨와 탈수를 동반합니다. 검사상 고나트륨혈증(>150mEq/L)과 <b>요비중 저하(<1.005)</b>가 특징입니다.",
+        "<b>SIADH</b>는 항이뇨호르몬의 <b>과다분비</b>로 나타나며, <b>소변배설량 감소, 요비중 증가, 수분정체, 체중증가, 저나트륨혈증</b>이 특징입니다. 가장 흔한 원인은 중추성 요붕증 치료 시 vasopressin의 과다사용입니다.",
+        "두 질환은 <b>정반대의 소변·전해질 양상</b>을 보입니다 — 요붕증은 호르몬 부족으로 <b>묽고 많은 소변 + 고나트륨혈증</b>, SIADH는 호르몬 과다로 <b>진하고 적은 소변 + 저나트륨혈증</b>입니다.",
+        "치료에서 요붕증은 <b>합성 vasopressin(DDAVP)을 비강·피하·경구로 투여</b>하지만, SIADH는 반대로 <b>수분을 하루 1L로 제한</b>하고 중증 저나트륨혈증 시 NaCl을 천천히 IV로 교정합니다."
+      ],
+      questions: [
+        {
+          scenario: "두 아동이 소변량 이상을 주소로 내원하였다. A 아동은 심한 갈증과 다뇨를 호소하며 소변이 매우 묽고(요비중 저하) 혈청 나트륨이 상승되어 있다. B 아동은 소변량이 감소하고 소변이 진하며(요비중 상승), 체중이 증가하고 혈청 나트륨이 저하되어 있다.",
+          text: "A, B 두 아동의 상태를 감별할 때 가장 옳은 것은?",
+          options: ["A는 항이뇨호르몬 결핍에 의한 요붕증, B는 항이뇨호르몬 과다분비에 의한 SIADH의 소견에 부합한다","A는 SIADH, B는 요붕증의 소견에 부합한다","A와 B 모두 요붕증이므로 DDAVP를 투여한다","A와 B 모두 SIADH이므로 수분을 하루 1L로 제한한다"],
+          correct: 0,
+          explain: "다뇨·다음과 함께 소변이 묽고(요비중 저하) 혈청 나트륨이 상승하는 것은 항이뇨호르몬 결핍으로 인한 요붕증의 특징이며, 소변량 감소와 함께 소변이 진하고(요비중 상승) 저나트륨혈증이 나타나는 것은 항이뇨호르몬 과다분비로 인한 SIADH의 특징입니다."
+        }
+      ]
+    }
+  ];
+
+  var BADGE_TITLES = ["성장호르몬결핍증 이해 배지","성조숙 이해 배지","요붕증·SIADH 감별 배지"];
+
+  /* =============== FORM CONFIG (아동간호학Ⅳ, 재사용) =============== */
+  var FORM = {
+    actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSclE6asDoLcTrHsHZncpAlOQf4aDkqSIahso2PyAOrEP-LVCQ/formResponse",
+    entries: {
+      name: "entry.1443833836",
+      studentId: "entry.1858082525",
+      finalLevel: "entry.1976250955",
+      badgeCount: "entry.1425446951",
+      levelDetail: "entry.1136420015",
+      submittedAt: "entry.1370722927"
+    }
+  };
+
+  /* =============== STATE =============== */
+  var state = {
+    name: "",
+    id: "",
+    levelIndex: 0,      // 0,1,2
+    qIndex: 0,
+    mistakesInLevel: false,
+    badges: [false,false,false],
+    levelDetailLog: []
+  };
+
+  /* =============== HELPERS =============== */
+  function $(id){ return document.getElementById(id); }
+  function showScreen(id){
+    document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("active"); });
+    $(id).classList.add("active");
+    window.scrollTo(0,0);
+  }
+  function updateHeaderBadges(){
+    document.querySelectorAll("#headerBadges .badge-slot").forEach(function(el, i){
+      el.classList.toggle("earned", state.badges[i]);
+    });
+  }
+
+  /* =============== START =============== */
+  $("startBtn").addEventListener("click", function(){
+    var name = $("studentName").value.trim();
+    var id = $("studentId").value.trim();
+    if(!name || !id){
+      alert("이름과 학번을 모두 입력해주세요.");
+      return;
+    }
+    state.name = name;
+    state.id = id;
+    state.levelIndex = 0;
+    renderConcept();
+  });
+
+  /* =============== CONCEPT SCREEN =============== */
+  function renderConcept(){
+    var lv = LEVELS[state.levelIndex];
+    $("conceptTag").textContent = "LEVEL " + (state.levelIndex+1);
+    $("conceptTitle").textContent = lv.title;
+    var html = "";
+    lv.concepts.forEach(function(c){
+      html += '<div class="concept-item"><span class="concept-dot">✓</span><span>'+c+'</span></div>';
+    });
+    $("conceptList").innerHTML = html;
+    showScreen("screen-concept");
+  }
+  $("conceptStartBtn").addEventListener("click", function(){
+    state.qIndex = 0;
+    state.mistakesInLevel = false;
+    renderQuestion();
+  });
+
+  /* =============== QUESTION SCREEN =============== */
+  function shuffleOptions(q){
+    var order = q.options.map(function(_, i){ return i; });
+    for(var i = order.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    var shuffledOptions = order.map(function(origIdx){ return q.options[origIdx]; });
+    var newCorrect = order.indexOf(q.correct);
+    return { options: shuffledOptions, correct: newCorrect };
+  }
+
+  function renderQuestion(){
+    var lv = LEVELS[state.levelIndex];
+    var q = lv.questions[state.qIndex];
+    var shuffled = shuffleOptions(q);
+    $("qLevelTag").textContent = "LEVEL " + (state.levelIndex+1);
+    $("qScenario").textContent = q.scenario;
+    $("qText").textContent = q.text;
+    var pct = Math.round(((state.qIndex)/lv.questions.length)*100);
+    $("progressFill").style.width = pct + "%";
+    $("progressLabel").textContent = (state.qIndex+1) + " / " + lv.questions.length;
+
+    var optHtml = "";
+    shuffled.options.forEach(function(opt, i){
+      optHtml += '<button class="opt" data-i="'+i+'">'+opt+'</button>';
+    });
+    $("qOptions").innerHTML = optHtml;
+    $("qFeedback").className = "feedback";
+    $("qFeedback").textContent = "";
+    $("nextBtn").style.display = "none";
+
+    var optButtons = document.querySelectorAll("#qOptions .opt");
+    optButtons.forEach(function(btn){
+      btn.setAttribute("type", "button");
+      btn.addEventListener("click", function handler(){
+        var idx = parseInt(btn.getAttribute("data-i"), 10);
+        if(idx === shuffled.correct){
+          btn.classList.add("correct");
+          optButtons.forEach(function(b){ b.classList.add("disabled"); });
+          $("qFeedback").className = "feedback show ok";
+          $("qFeedback").textContent = "✅ 정답입니다! " + q.explain;
+          $("nextBtn").style.display = "block";
+        } else {
+          btn.classList.add("wrong");
+          btn.classList.add("disabled");
+          state.mistakesInLevel = true;
+          $("qFeedback").className = "feedback show no";
+          $("qFeedback").textContent = "❌ 다시 한 번 생각해보세요. 정답을 찾을 때까지 다른 보기를 선택해보세요.";
+        }
+      });
+    });
+
+    showScreen("screen-question");
+  }
+
+  $("nextBtn").addEventListener("click", function(){
+    var lv = LEVELS[state.levelIndex];
+    state.qIndex++;
+    if(state.qIndex < lv.questions.length){
+      renderQuestion();
+    } else {
+      // level complete
+      state.levelDetailLog.push("Lv"+(state.levelIndex+1)+":"+(state.mistakesInLevel ? "배지없음" : "배지획득"));
+      if(!state.mistakesInLevel){
+        state.badges[state.levelIndex] = true;
+      }
+      updateHeaderBadges();
+      renderBadgeScreen();
+    }
+  });
+
+  /* =============== BADGE SCREEN =============== */
+  function renderBadgeScreen(){
+    var earned = state.badges[state.levelIndex];
+    $("badgeTitle").textContent = earned ? BADGE_TITLES[state.levelIndex] + " 획득!" : "레벨 " + (state.levelIndex+1) + " 완료";
+    $("badgeDesc").textContent = earned
+      ? "실수 없이 레벨을 완료해 배지를 획득했습니다!"
+      : "레벨을 완료했습니다. 다음 레벨에서 배지에 도전해보세요.";
+    document.querySelector(".badge-pop .medal").textContent = earned ? "🏅" : "📘";
+    $("badgeNextBtn").textContent = (state.levelIndex < LEVELS.length-1) ? "다음 레벨로" : "결과 확인하기";
+    showScreen("screen-badge");
+  }
+
+  $("badgeNextBtn").addEventListener("click", function(){
+    if(state.levelIndex < LEVELS.length - 1){
+      state.levelIndex++;
+      renderConcept();
+    } else {
+      renderFinal();
+    }
+  });
+
+  /* =============== FINAL SCREEN =============== */
+  function renderFinal(){
+    $("fName").textContent = state.name;
+    $("fId").textContent = state.id;
+    $("fLevel").textContent = "Lv." + LEVELS.length + " 완료";
+    var badgeCount = state.badges.filter(Boolean).length;
+    $("fBadgeCount").textContent = badgeCount + " / 3";
+    document.querySelectorAll("#finalBadges .final-badge").forEach(function(el, i){
+      el.classList.toggle("locked", !state.badges[i]);
+    });
+    showScreen("screen-final");
+  }
+
+  /* =============== GOOGLE FORM SUBMIT =============== */
+  $("submitBtn").addEventListener("click", function(){
+    var btn = $("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "제출 중...";
+    $("submitStatus").textContent = "";
+
+    var badgeCount = state.badges.filter(Boolean).length;
+    var now = new Date();
+    var submittedAt = now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+":"+String(now.getSeconds()).padStart(2,"0");
+
+    var form = document.createElement("form");
+    form.action = FORM.actionUrl;
+    form.method = "POST";
+    form.target = "hidden_iframe";
+    form.style.display = "none";
+
+    function addField(entryName, value){
+      var input = document.createElement("input");
+      input.type = "hidden";
+      input.name = entryName;
+      input.value = value;
+      form.appendChild(input);
+    }
+
+    addField(FORM.entries.name, state.name);
+    addField(FORM.entries.studentId, state.id);
+    addField(FORM.entries.finalLevel, "Lv." + LEVELS.length + " 완료");
+    addField(FORM.entries.badgeCount, badgeCount + "/3");
+    addField(FORM.entries.levelDetail, state.levelDetailLog.join(" | "));
+    addField(FORM.entries.submittedAt, submittedAt);
+
+    document.body.appendChild(form);
+    form.submit();
+
+    setTimeout(function(){
+      $("submitStatus").textContent = "제출이 완료되었습니다. 수고하셨습니다!";
+      btn.textContent = "제출 완료";
+      setTimeout(function(){
+        if(form.parentNode) form.parentNode.removeChild(form);
+      }, 1500);
+    }, 900);
+  });
+
+  updateHeaderBadges();
+})();
+</script>
+</body>
+</html>
